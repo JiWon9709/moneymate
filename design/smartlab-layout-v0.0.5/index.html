@@ -9,7 +9,6 @@
    Design tokens
    ========================================================= */
 :root{
-  --gnb:#4a4e9c; --gnb-2:#5a5fb0;
   --accent:#5457d6; --accent-soft:#eceefd;
   --bg:#f3f4f8; --card:#fff; --line:#e4e6ee; --line-2:#eef0f5;
   --text:#23263a; --sub:#5f6578; --muted:#9a9fb0;
@@ -48,22 +47,8 @@ svg{display:block}
    App shell
    ========================================================= */
 .app{height:100vh;display:flex;flex-direction:column}
-.gnb{height:44px;flex:none;background:var(--gnb);color:#fff;display:flex;align-items:center;padding:0 20px;gap:28px}
-.gnb .logo{font-weight:800;font-size:15px;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
-.gnb .logo i{width:22px;height:22px;border-radius:6px;background:#fff;color:var(--gnb);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:900}
-.gnb nav{display:flex;gap:22px;font-size:13px}
-.gnb nav a{color:#c9cbf0;text-decoration:none}
-.gnb nav a.on{color:#fff;font-weight:700}
-.gnb .right{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:12px;font-weight:600}
-.gnb .avatar{width:26px;height:26px;border-radius:50%;background:#d9dbf5;color:var(--gnb);display:grid;place-items:center;font-weight:800;font-size:12px}
 
 .page{flex:1;min-height:0;display:flex;flex-direction:column;padding:10px 16px 12px;gap:10px}
-.phead{display:flex;align-items:flex-end;justify-content:space-between;flex:none}
-.crumb{font-size:11px;color:var(--muted);margin-bottom:4px}
-.crumb b{color:var(--sub);font-weight:600}
-.ptitle{font-size:20px;font-weight:800;letter-spacing:-.4px;display:flex;align-items:center;gap:8px}
-.ptitle .bm{width:14px;height:16px;border:1.6px solid #b9bdcb;border-bottom:none;position:relative}
-.ver{font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:20px}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 1px 2px rgba(30,35,70,.04)}
 
@@ -288,22 +273,7 @@ html.ss-on .ssbanner{display:block}
 </head>
 <body>
 <div class="app">
-  <!-- GNB -->
-  <header class="gnb">
-    <div class="logo"><i>SL</i>Smart Lab</div>
-    <nav><a>시험 현황</a><a class="on">시험 모니터링</a><a>시험 데이터</a><a>설정</a></nav>
-    <div class="right"><span>🌐 한국어 ▾</span><span>Sitemap</span><span class="avatar">스</span></div>
-  </header>
-
   <div class="page">
-    <div class="phead">
-      <div>
-        <div class="crumb">Smart Lab / 시험 모니터링 / <b>시험실 배치도</b></div>
-        <div class="ptitle"><span class="bm"></span>시험실 배치도</div>
-      </div>
-      <span class="ver">v0.0.5 시안</span>
-    </div>
-
     <!-- 상단 바 -->
     <div class="card topbar">
       <div class="scope">
@@ -633,15 +603,10 @@ function viewBlockHTML(b, cell){
           <div class="ln"><span class="k">시작</span><span class="v num">${a?fmtD(a.start):'-'}</span></div>
           <div class="ln"><span class="k">종료</span><span class="v num">${a?fmtD(a.end):'-'}</span></div>
         </div></div>`;
-    if (envt){ // 내구+환경: 샘플/의뢰 대신 온습도 요약
-      const m = e.meas;
-      body += `<div class="dura-foot"><div class="ln"><span class="k">온도</span><span class="v num">${m.celsi.toFixed(1)}℃</span></div>
-        <div class="ln"><span class="k">습도</span><span class="v num">${m.rh.toFixed(1)}%</span></div></div>`;
-    } else {
-      body += `<div class="dura-foot">
-        <div class="ln"><span class="k">샘플</span><span class="v">${a?esc(a.smpl):'진행 중인 시험 없음'}</span></div>
-        <div class="ln"><span class="k">의뢰</span><span class="v num">${a?esc(a.reqNo):'-'}</span></div></div>`;
-    }
+    // 내구+환경 유형도 온습도는 표시하지 않고 일반 내구와 동일하게 샘플/의뢰를 표시
+    body += `<div class="dura-foot">
+      <div class="ln"><span class="k">샘플</span><span class="v">${a?esc(a.smpl):'진행 중인 시험 없음'}</span></div>
+      <div class="ln"><span class="k">의뢰</span><span class="v num">${a?esc(a.reqNo):'-'}</span></div></div>`;
   } else if (envt){
     const m = e.meas;
     body = `<div class="env">
